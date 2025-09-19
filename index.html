@@ -1,0 +1,355 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Outil moderne de pr&eacute;dimensionnement du b&eacute;ton arm&eacute; selon les principales normes internationales." data-i18n-meta="meta.description" />
+    <title data-i18n="document.title">Pr&eacute;dimensionnement B&eacute;ton Arm&eacute; - Normes Internationales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="container">
+                <div class="header-bar">
+                    <div class="logo">
+                        <span class="logo-icon"><i class="fas fa-building"></i></span>
+                        <div class="logo-text">
+                            <h1 data-i18n="brand.name">Beton Pro</h1>
+                            <p data-i18n="brand.tagline">Calculs rapides &amp; fiables</p>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer la langue" data-i18n-aria-label="actions.langToggleLabel">FR</button>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Basculer le th&egrave;me" data-i18n-aria-label="actions.themeToggleLabel">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero">
+                    <div class="hero-copy">
+                        <h2 data-i18n="hero.title">Pr&eacute;dimensionnement b&eacute;ton arm&eacute; en toute confiance</h2>
+                        <p data-i18n="hero.subtitle">Anticipez vos sections et armatures selon les normes internationales, avec des recommandations imm&eacute;diates optimis&eacute;es pour les chantiers modernes.</p>
+                        <div class="hero-cta">
+                            <a class="primary-cta" href="#dalles" data-i18n="hero.primaryCta">D&eacute;marrer les calculs</a>
+                            <a class="secondary-cta" href="#comparisonToggle" data-i18n="hero.secondaryCta">Comparer les normes</a>
+                        </div>
+                        <ul class="hero-highlights">
+                            <li><i class="fas fa-check"></i><span data-i18n="hero.highlight1">Normes mondiales actualis&eacute;es</span></li>
+                            <li><i class="fas fa-check"></i><span data-i18n="hero.highlight2">Interface adapt&eacute;e mobile</span></li>
+                            <li><i class="fas fa-check"></i><span data-i18n="hero.highlight3">Rapports clairs et pr&ecirc;ts &agrave; partager</span></li>
+                        </ul>
+                        <p class="hero-credit" data-i18n="hero.credit">D&eacute;velopp&eacute; par Issoufou, ing&eacute;nieur en g&eacute;nie civil.</p>
+                    </div>
+                    <div class="hero-panel">
+                        <div class="hero-card">
+                            <span class="badge" data-i18n="hero.card.badge">Instantan&eacute;</span>
+                            <h3 data-i18n="hero.card.title">Vos sections en quelques clics</h3>
+                            <p data-i18n="hero.card.text">S&eacute;lectionnez la norme, renseignez les donn&eacute;es et obtenez des dimensions fiables pour lancer vos dimensionnements d&eacute;taill&eacute;s.</p>
+                            <div class="hero-metrics">
+                                <div>
+                                    <span class="metric-value">+30</span>
+                                    <span class="metric-label" data-i18n="hero.card.metric1Label">Param&egrave;tres pris en compte</span>
+                                </div>
+                                <div>
+                                    <span class="metric-value">&lt; 1s</span>
+                                    <span class="metric-label" data-i18n="hero.card.metric2Label">Temps de calcul moyen</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-wrapper">
+            <nav class="nav-tabs container" aria-label="Sections de calcul" data-i18n-aria-label="tabs.aria">
+                <button class="nav-tab active" data-tab="dalles">
+                    <i class="fas fa-layer-group"></i>
+                    <span data-i18n="tabs.dalles">Dalles</span>
+                </button>
+                <button class="nav-tab" data-tab="poutres">
+                    <i class="fas fa-minus"></i>
+                    <span data-i18n="tabs.poutres">Poutres</span>
+                </button>
+                <button class="nav-tab" data-tab="poteaux">
+                    <i class="fas fa-columns"></i>
+                    <span data-i18n="tabs.poteaux">Poteaux</span>
+                </button>
+                <button class="nav-tab" data-tab="semelles">
+                    <i class="fas fa-cube"></i>
+                    <span data-i18n="tabs.semelles">Semelles</span>
+                </button>
+            </nav>
+
+            <main class="main-content container">
+                <section class="norm-selector" aria-label="Choix de la norme">
+                    <label for="normSelect">
+                        <i class="fas fa-globe"></i>
+                        <span data-i18n="norm.label">Norme de calcul</span>
+                    </label>
+                    <select id="normSelect" class="norm-select">
+                        <option value="bael" data-i18n="norm.options.bael">BAEL 91 - France</option>
+                        <option value="eurocode" data-i18n="norm.options.eurocode">Eurocode 2 - Europe</option>
+                        <option value="aci" data-i18n="norm.options.aci">ACI 318-19 - &Eacute;tats-Unis</option>
+                        <option value="is" data-i18n="norm.options.is">IS 456:2000 - Inde</option>
+                        <option value="bs" data-i18n="norm.options.bs">BS 8110-1 - Royaume-Uni</option>
+                        <option value="nbr" data-i18n="norm.options.nbr">NBR 6118 - Br&eacute;sil</option>
+                        <option value="csa" data-i18n="norm.options.csa">CSA A23.3 - Canada</option>
+                        <option value="nzs" data-i18n="norm.options.nzs">NZS 3101 - Nouvelle-Z&eacute;lande</option>
+                        <option value="gb" data-i18n="norm.options.gb">GB 50010 - Chine</option>
+                        <option value="sia" data-i18n="norm.options.sia">SIA 262 - Suisse</option>
+                    </select>
+                </section>
+
+                <section class="tab-content active" id="dalles">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 data-i18n="dalles.title"><i class="fas fa-layer-group"></i> Pr&eacute;dimensionnement des Dalles</h2>
+                            <p data-i18n="dalles.description">Calcul de l&apos;&eacute;paisseur minimale pour limiter les fl&egrave;ches.</p>
+                        </div>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="dallePortee">
+                                    <i class="fas fa-ruler"></i>
+                                    <span data-i18n="dalles.inputs.portee">Port&eacute;e L (m)</span>
+                                </label>
+                                <input type="number" id="dallePortee" step="0.1" min="1" max="20" value="6">
+                            </div>
+                            <div class="input-group">
+                                <label for="dalleType">
+                                    <i class="fas fa-cog"></i>
+                                    <span data-i18n="dalles.inputs.type">Type d&apos;appui</span>
+                                </label>
+                                <select id="dalleType">
+                                    <option value="continue" data-i18n="dalles.inputs.typeOptions.continue">Continue</option>
+                                    <option value="simple" data-i18n="dalles.inputs.typeOptions.simple">Simplement appuy&eacute;e</option>
+                                    <option value="encastrement" data-i18n="dalles.inputs.typeOptions.encastrement">Encastrement</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="results-container">
+                            <article class="result-card">
+                                <h3 data-i18n="dalles.results.main">R&eacute;sultat</h3>
+                                <div class="result-value" id="dalleResult">
+                                    <span class="value">200</span>
+                                    <span class="unit">mm</span>
+                                </div>
+                                <div class="formula" id="dalleFormula">h = L/30</div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-content" id="poutres">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 data-i18n="poutres.title"><i class="fas fa-minus"></i> Pr&eacute;dimensionnement des Poutres</h2>
+                            <p data-i18n="poutres.description">Estimation de la hauteur et largeur pour r&eacute;sister aux moments.</p>
+                        </div>
+
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="poutrePortee">
+                                    <i class="fas fa-ruler-horizontal"></i>
+                                    <span data-i18n="poutres.inputs.portee">Port&eacute;e L (m)</span>
+                                </label>
+                                <input type="number" id="poutrePortee" step="0.1" min="1" max="30" value="8">
+                            </div>
+                            <div class="input-group">
+                                <label for="poutreMoment">
+                                    <i class="fas fa-sync-alt"></i>
+                                    <span data-i18n="poutres.inputs.moment">Moment max (kNm)</span>
+                                </label>
+                                <input type="number" id="poutreMoment" step="5" min="10" max="1000" value="120">
+                            </div>
+                            <div class="input-group">
+                                <label for="poutreLargeur">
+                                    <i class="fas fa-arrows-alt-h"></i>
+                                    <span data-i18n="poutres.inputs.largeur">Largeur initiale (cm)</span>
+                                </label>
+                                <input type="number" id="poutreLargeur" step="5" min="20" max="80" value="30">
+                            </div>
+                            <div class="input-group">
+                                <label for="poutreType">
+                                    <i class="fas fa-project-diagram"></i>
+                                    <span data-i18n="poutres.inputs.type">Type de poutre</span>
+                                </label>
+                                <select id="poutreType">
+                                    <option value="principale" data-i18n="poutres.inputs.typeOptions.principale">Principale</option>
+                                    <option value="secondaire" data-i18n="poutres.inputs.typeOptions.secondaire">Secondaire</option>
+                                    <option value="exterieure" data-i18n="poutres.inputs.typeOptions.exterieure">Fa&ccedil;ade / Ext&eacute;rieure</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="results-container">
+                            <article class="result-card">
+                                <h3 data-i18n="poutres.results.height">Hauteur requise</h3>
+                                <div class="result-value" id="poutreHauteur">
+                                    <span class="value">60</span>
+                                    <span class="unit">cm</span>
+                                </div>
+                            </article>
+                            <article class="result-card">
+                                <h3 data-i18n="poutres.results.width">Largeur requise</h3>
+                                <div class="result-value" id="poutreLargeurResult">
+                                    <span class="value">30</span>
+                                    <span class="unit">cm</span>
+                                </div>
+                            </article>
+                            <article class="result-card">
+                                <h3 data-i18n="poutres.results.reinf">Taux d&apos;armatures</h3>
+                                <div class="result-value" id="poutreArmatures">
+                                    <span class="value">1.2</span>
+                                    <span class="unit">%</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="formula" id="poutreFormula">h = L/12 + 10 cm, b = 0.4h</div>
+                    </div>
+                </section>
+
+                <section class="tab-content" id="poteaux">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 data-i18n="poteaux.title"><i class="fas fa-columns"></i> Pr&eacute;dimensionnement des Poteaux</h2>
+                            <p data-i18n="poteaux.description">D&eacute;termination de la section minimum selon la charge.</p>
+                        </div>
+
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="poteauEtages">
+                                    <i class="fas fa-building"></i>
+                                    <span data-i18n="poteaux.inputs.etages">Nombre d&apos;&eacute;tages repris</span>
+                                </label>
+                                <input type="number" id="poteauEtages" step="1" min="1" max="40" value="4">
+                            </div>
+                            <div class="input-group">
+                                <label for="poteauCharge">
+                                    <i class="fas fa-weight"></i>
+                                    <span data-i18n="poteaux.inputs.charge">Charge moyenne (kN)</span>
+                                </label>
+                                <input type="number" id="poteauCharge" step="50" min="200" max="4000" value="1200">
+                            </div>
+                            <div class="input-group">
+                                <label for="poteauSurface">
+                                    <i class="fas fa-expand"></i>
+                                    <span data-i18n="poteaux.inputs.surface">Surface reprise (m&sup2;)</span>
+                                </label>
+                                <input type="number" id="poteauSurface" step="0.1" min="5" max="100" value="25">
+                            </div>
+                            <div class="input-group">
+                                <label for="poteauHauteur">
+                                    <i class="fas fa-arrows-alt-v"></i>
+                                    <span data-i18n="poteaux.inputs.hauteur">Hauteur libre (m)</span>
+                                </label>
+                                <input type="number" id="poteauHauteur" step="0.1" min="2.5" max="25" value="4">
+                            </div>
+                        </div>
+
+                        <div class="results-container">
+                            <article class="result-card">
+                                <h3 data-i18n="poteaux.results.totalLoad">Charge totale</h3>
+                                <div class="result-value" id="poteauChargeTotal">
+                                    <span class="value">1500</span>
+                                    <span class="unit">kN</span>
+                                </div>
+                            </article>
+                            <article class="result-card">
+                                <h3 data-i18n="poteaux.results.section">Section requise</h3>
+                                <div class="result-value" id="poteauSection">
+                                    <span class="value">1500</span>
+                                    <span class="unit">cm&sup2;</span>
+                                </div>
+                            </article>
+                            <article class="result-card">
+                                <h3 data-i18n="poteaux.results.dimensions">Dimensions</h3>
+                                <div class="result-value" id="poteauDimensions">
+                                    <span class="value">40 &times; 40</span>
+                                    <span class="unit">cm</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="formula" id="poteauFormula">Ag = N/(10000 kN/m&sup2;)</div>
+                    </div>
+                </section>
+
+                <section class="tab-content" id="semelles">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 data-i18n="semelles.title"><i class="fas fa-cube"></i> Pr&eacute;dimensionnement des Semelles</h2>
+                            <p data-i18n="semelles.description">Dimensionnement selon la contrainte admissible du sol.</p>
+                        </div>
+
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="semelleCharge">
+                                    <i class="fas fa-weight-hanging"></i>
+                                    <span data-i18n="semelles.inputs.charge">Charge de service (kN)</span>
+                                </label>
+                                <input type="number" id="semelleCharge" step="10" min="100" max="5000" value="1000">
+                            </div>
+                            <div class="input-group">
+                                <label for="semelleContrainte">
+                                    <i class="fas fa-compress-arrows-alt"></i>
+                                    <span data-i18n="semelles.inputs.contrainte">Contrainte sol (MPa)</span>
+                                </label>
+                                <input type="number" id="semelleContrainte" step="0.01" min="0.1" max="1" value="0.25">
+                            </div>
+                            <div class="input-group">
+                                <label for="semellePoteauLargeur">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <span data-i18n="semelles.inputs.largeurPoteau">Largeur poteau (cm)</span>
+                                </label>
+                                <input type="number" id="semellePoteauLargeur" step="5" min="20" max="100" value="40">
+                            </div>
+                        </div>
+
+                        <div class="results-container">
+                            <article class="result-card">
+                                <h3 data-i18n="semelles.results.width">Largeur semelle</h3>
+                                <div class="result-value" id="semelleLargeur">
+                                    <span class="value">2.0</span>
+                                    <span class="unit">m</span>
+                                </div>
+                            </article>
+                            <article class="result-card">
+                                <h3 data-i18n="semelles.results.height">Hauteur</h3>
+                                <div class="result-value" id="semelleHauteur">
+                                    <span class="value">40</span>
+                                    <span class="unit">cm</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="formula" id="semelleFormula">B = &radic;(N/ssol), h = (B - b)/2 + 5 cm</div>
+                    </div>
+                </section>
+
+                <section class="comparison-section">
+                    <button class="comparison-toggle" id="comparisonToggle" data-i18n="comparison.button">
+                        <i class="fas fa-chart-bar"></i>
+                        Comparer les normes
+                    </button>
+                    <div class="comparison-results" id="comparisonResults"></div>
+                </section>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <p data-i18n="footer.copy">&copy; 2025 Beton Pro - Pr&eacute;dimensionnement selon normes internationales</p>
+                <p data-i18n="footer.credit"><small>&#9888;&#65039; D&eacute;velopp&eacute; par Issoufou, ing&eacute;nieur en g&eacute;nie civil. Le pr&eacute;dimensionnement ne remplace pas le calcul r&eacute;glementaire d&eacute;taill&eacute;.</small></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
